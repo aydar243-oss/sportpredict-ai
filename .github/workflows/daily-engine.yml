@@ -9,6 +9,7 @@ on:
       - "app/**"
       - "providers/**"
       - "requirements.txt"
+      - "scripts/**"
       - ".github/workflows/daily-engine.yml"
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
       - name: Проверить синтаксис
         run: python -m compileall -q app providers
       - name: Диагностика API-Football
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
