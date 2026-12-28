@@ -32,5 +32,6 @@ jobs:
           git config user.name "SportPredict AI"
           git config user.email "bot@users.noreply.github.com"
           git add -A
+          git reset -q .github/workflows/
           git diff --cached --quiet || git commit -m "Install SportPredict AI backend"
           git push
