@@ -1,0 +1,36 @@
+
+name: Распаковка SportPredict AI
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'SportPredictAI_Cloud_Backend.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Распаковать программу
+        run: |
+          if [ -f SportPredictAI_Cloud_Backend.zip ]; then
+            unzip -o SportPredictAI_Cloud_Backend.zip -d .
+            rm SportPredictAI_Cloud_Backend.zip
+          else
+            echo "Архив уже распакован"
+          fi
+
+      - name: Сохранить файлы
+        run: |
+          git config user.name "SportPredict AI"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Install SportPredict AI backend"
+          git push
