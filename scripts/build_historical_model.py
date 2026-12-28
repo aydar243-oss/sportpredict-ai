@@ -63,16 +63,16 @@ def fetch_history() -> list[dict]:
                 event["season"] = season
                 by_id[str(event["id"])] = event
             fetched.add(key)
-            print(f"{league_name} {season}: {len(fixtures)} завершённых матчей")
+            result = sorted(by_id.values(), key=lambda row: row["start_time"])
+            DATA.mkdir(exist_ok=True)
+            RAW_FILE.write_text(
+                json.dumps({"completed_league_seasons": sorted(fetched), "fixtures": result},
+                           ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            print(f"{league_name} {season}: {len(fixtures)} завершённых матчей; сохранено всего: {len(result)}")
 
-    result = sorted(by_id.values(), key=lambda row: row["start_time"])
-    DATA.mkdir(exist_ok=True)
-    RAW_FILE.write_text(
-        json.dumps({"completed_league_seasons": sorted(fetched), "fixtures": result},
-                   ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    return result
+    return sorted(by_id.values(), key=lambda row: row["start_time"])
 
 
 def expected_home(rating_home: float, rating_away: float) -> float:
