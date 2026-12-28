@@ -1,37 +1,45 @@
-
-name: Распаковка SportPredict AI
+name: SportPredict AI — ежедневный цикл
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
   push:
     paths:
-      - 'SportPredictAI_Cloud_Backend.zip'
+      - "app/**"
+      - "providers/**"
+      - "requirements.txt"
+      - ".github/workflows/daily-engine.yml"
 
 permissions:
   contents: write
 
 jobs:
-  unpack:
+  run-engine:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Получить код
+        uses: actions/checkout@v4
+      - name: Установить Python
+        uses: actions/setup-python@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Распаковать программу
-        run: |
-          if [ -f SportPredictAI_Cloud_Backend.zip ]; then
-            unzip -o SportPredictAI_Cloud_Backend.zip -d .
-            rm SportPredictAI_Cloud_Backend.zip
-          else
-            echo "Архив уже распакован"
-          fi
-
-      - name: Сохранить файлы
+          python-version: "3.11"
+      - name: Установить зависимости
+        run: pip install -r requirements.txt
+      - name: Проверить синтаксис
+        run: python -m compileall -q app providers
+      - name: Запустить цикл прогнозов
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python -m app.run
+      - name: Сохранить публичные данные
         run: |
           git config user.name "SportPredict AI"
           git config user.email "bot@users.noreply.github.com"
-          git add -A
-          git reset -q .github/workflows/
-          git diff --cached --quiet || git commit -m "Install SportPredict AI backend"
-          git push
+          git add data/state.json data/history.json data/public.json
+          if git diff --cached --quiet; then
+            echo "Изменений в данных нет"
+          else
+            git commit -m "Update SportPredict AI daily data"
+            git push
+          fi
