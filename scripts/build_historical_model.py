@@ -23,7 +23,7 @@ LEAGUES = {
     61: "Ligue 1",
     94: "Primeira Liga",
 }
-SEASONS = (2024, 2025, 2026)
+SEASONS = (2022, 2023, 2024)
 K = 24.0  # Baseline Elo K-factor; validated in chronological holdout testing.
 HOME_ADVANTAGE = 60.0
 
@@ -48,7 +48,11 @@ def fetch_history() -> list[dict]:
             key = f"{league_id}:{season}"
             if key in fetched:
                 continue
-            fixtures = get_league_season_fixtures(league_id, season)
+            try:
+                fixtures = get_league_season_fixtures(league_id, season)
+            except RuntimeError as exc:
+                print(f"{league_name} {season}: пропуск — {exc}")
+                continue
             for event in fixtures:
                 event["league_name"] = league_name
                 event["season"] = season
