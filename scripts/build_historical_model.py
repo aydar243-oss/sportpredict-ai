@@ -24,7 +24,7 @@ LEAGUES = {
     94: "Primeira Liga",
 }
 SEASONS = (2024, 2025, 2026)
-K = 24.0
+K = 24.0  # Baseline Elo K-factor; validated in chronological holdout testing.
 HOME_ADVANTAGE = 60.0
 
 
