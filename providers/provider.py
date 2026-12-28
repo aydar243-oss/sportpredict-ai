@@ -121,9 +121,26 @@ def collect_events(date_from, date_to):
 
 
 def get_upcoming_events():
+    """Возвращает только запланированные события строго в следующие 24 часа."""
     now = datetime.now(timezone.utc)
-    events = collect_events(now, now + timedelta(days=1))
-    return [event for event in events if event["status"] == "scheduled"]
+    deadline = now + timedelta(hours=24)
+    events = collect_events(now, deadline)
+    upcoming = []
+    for event in events:
+        if event.get("status") != "scheduled":
+            continue
+        try:
+            start = datetime.fromisoformat(
+                str(event.get("start_time", "")).replace("Z", "+00:00")
+            )
+            if start.tzinfo is None:
+                start = start.replace(tzinfo=timezone.utc)
+            start = start.astimezone(timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        if now <= start <= deadline:
+            upcoming.append(event)
+    return upcoming
 
 
 def get_event_updates(event_ids):
