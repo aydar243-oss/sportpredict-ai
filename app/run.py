@@ -1,9 +1,21 @@
 from __future__ import annotations
 import json
+import os
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from dateutil.parser import isoparse
-from providers.provider import get_upcoming_events, get_event_updates
+from providers.provider import get_upcoming_events as get_espn_upcoming, get_event_updates as get_espn_updates
+from providers.api_football import get_upcoming_events as get_api_football_upcoming, get_event_updates as get_api_football_updates
+
+def get_upcoming_events():
+    if os.getenv("API_FOOTBALL_KEY", "").strip():
+        return get_api_football_upcoming()
+    return get_espn_upcoming()
+
+def get_event_updates(event_ids):
+    if os.getenv("API_FOOTBALL_KEY", "").strip():
+        return get_api_football_updates(event_ids)
+    return get_espn_updates(event_ids)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
