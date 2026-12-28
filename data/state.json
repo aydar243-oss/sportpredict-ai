@@ -1,5 +1,6 @@
 {
-  "last_cycle_at": null,
+  "last_cycle_at": "2026-12-28T16:05:28.890631+00:00",
   "current_prediction_id": null,
-  "cycle_status": "not_started"
+  "cycle_status": "no_bet",
+  "last_no_bet_at": "2026-12-28T16:05:28.890631+00:00"
 }
