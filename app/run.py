@@ -9,12 +9,18 @@ from providers.api_football import get_upcoming_events as get_api_football_upcom
 
 def get_upcoming_events():
     if os.getenv("API_FOOTBALL_KEY", "").strip():
-        return get_api_football_upcoming()
+        try:
+            return get_api_football_upcoming()
+        except RuntimeError as exc:
+            print(f"API-Football недоступен, используем резервный источник ESPN: {exc}")
     return get_espn_upcoming()
 
 def get_event_updates(event_ids):
     if os.getenv("API_FOOTBALL_KEY", "").strip():
-        return get_api_football_updates(event_ids)
+        try:
+            return get_api_football_updates(event_ids)
+        except RuntimeError as exc:
+            print(f"API-Football недоступен при проверке результатов, используем ESPN: {exc}")
     return get_espn_updates(event_ids)
 
 ROOT = Path(__file__).resolve().parents[1]
