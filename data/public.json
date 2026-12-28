@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:05:54.992645+00:00",
+  "generated_at": "2026-12-28T21:53:10.682269+00:00",
   "cycle": {
     "last_cycle_at": "2026-12-28T16:05:28.890631+00:00",
     "current_prediction_id": null,
@@ -133,6 +133,45 @@
       "home": "Denver Nuggets",
       "away": "Minnesota Timberwolves",
       "start_time": "2026-12-29T03:30Z",
+      "status": "scheduled",
+      "home_score": "0",
+      "away_score": "0",
+      "final_outcome": null,
+      "markets": []
+    },
+    {
+      "id": "401879190",
+      "sport": "football",
+      "competition": "ENG.1",
+      "home": "Hull City",
+      "away": "Leeds United",
+      "start_time": "2026-12-29T19:30Z",
+      "status": "scheduled",
+      "home_score": "0",
+      "away_score": "0",
+      "final_outcome": null,
+      "markets": []
+    },
+    {
+      "id": "401879186",
+      "sport": "football",
+      "competition": "ENG.1",
+      "home": "Tottenham Hotspur",
+      "away": "Brighton & Hove Albion",
+      "start_time": "2026-12-29T19:30Z",
+      "status": "scheduled",
+      "home_score": "0",
+      "away_score": "0",
+      "final_outcome": null,
+      "markets": []
+    },
+    {
+      "id": "401879192",
+      "sport": "football",
+      "competition": "ENG.1",
+      "home": "Everton",
+      "away": "Manchester City",
+      "start_time": "2026-12-29T20:15Z",
       "status": "scheduled",
       "home_score": "0",
       "away_score": "0",
