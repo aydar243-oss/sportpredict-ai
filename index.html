@@ -27,6 +27,7 @@ button{margin-top:20px;border:0;border-radius:12px;background:var(--accent);colo
 <div class="metric"><b id="total">—</b><span>Всего</span></div><div class="metric"><b id="wins">—</b><span>Выигрыши</span></div><div class="metric"><b id="losses">—</b><span>Проигрыши</span></div>
 <div class="metric"><b id="hit">—</b><span>Проходимость</span></div><div class="metric"><b id="roi">—</b><span>ROI</span></div><div class="metric"><b id="pending">—</b><span>Ожидают</span></div>
 </div></section>
+<section class="section"><h2>Матчи в ближайшие 24 часа</h2><div id="fixtures" class="empty">Загружаем расписание…</div></section>
 <section class="section"><h2>Последний прогноз</h2><div class="empty" id="last">История пока пуста. Прогнозы не создаются без подтверждённых данных.</div></section>
 <div class="footer">Только виртуальная статистика. Это не финансовая рекомендация и не гарантия результата. Источник данных может быть временно недоступен.</div>
 </main>
@@ -38,6 +39,9 @@ async function load(){const b=el('refresh');b.disabled=true;el('connection').tex
 try{const r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();const p=d.current_prediction;el('connection').textContent='ДАННЫЕ ПОЛУЧЕНЫ';el('headline').textContent=p?'Прогноз опубликован':'Сегодня без ставки';el('detail').textContent=p?[p.match,p.market,'Коэффициент '+p.odds,'Старт '+new Date(p.kickoff).toLocaleString('ru-RU')].join(' · '):'Сейчас нет прогноза, прошедшего проверку. Не будем подменять отсутствие данных случайным выбором.';
 const s=d.statistics||{};el('total').textContent=fmt(s.total);el('wins').textContent=fmt(s.wins);el('losses').textContent=fmt(s.losses);el('hit').textContent=fmt(s.hit_rate,'%');el('roi').textContent=fmt(s.roi,'%');el('pending').textContent=fmt(s.pending);
 const h=(d.history||[])[0];el('last').textContent=h?[h.match,h.market,'Коэффициент '+h.odds,'Статус: '+h.result].join(' · '):'История пока пуста. Прогнозы не создаются без подтверждённых данных.';
+const fixtures=d.upcoming_events||[];const box=el('fixtures');box.replaceChildren();
+if(!fixtures.length){box.textContent='Источник пока не вернул предстоящие матчи на ближайшие 24 часа.'}
+else{box.className='';fixtures.forEach(x=>{const row=document.createElement('div');row.className='metric';row.style.marginBottom='9px';const dt=x.start_time?new Date(x.start_time).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Время неизвестно';row.textContent=dt+' · '+(x.competition||x.sport)+' · '+x.home+' — '+x.away;box.appendChild(row)})}
 }catch(e){el('connection').textContent='НЕТ СВЯЗИ';el('headline').textContent='Данные временно недоступны';el('detail').textContent='Не удалось загрузить публичную статистику. Попробуйте позже.';el('detail').className='desc error'}finally{b.disabled=false}}
 el('refresh').addEventListener('click',load);load();
 </script></body></html>
