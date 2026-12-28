@@ -28,6 +28,29 @@ jobs:
         run: pip install -r requirements.txt
       - name: Проверить синтаксис
         run: python -m compileall -q app providers
+      - name: Диагностика API-Football
+        if: ${{ env.API_FOOTBALL_KEY != '' }}
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from providers.api_football import get_upcoming_events
+          events = get_upcoming_events()
+          market_counts = [len(e.get("markets", [])) for e in events]
+          bookmakers = Counter(
+              m.get("bookmaker", "unknown")
+              for e in events for m in e.get("markets", [])
+          )
+          print("API_FOOTBALL_DIAGNOSTICS")
+          print("Матчей в ближайшие 24 часа:", len(events))
+          print("Матчей с коэффициентами:", sum(n > 0 for n in market_counts))
+          print("Всего вариантов коэффициентов:", sum(market_counts))
+          print("Букмекеры:", dict(bookmakers))
+          for event in events[:10]:
+              print(event["competition"], "|", event["home"], "-", event["away"],
+                    "| рынков:", len(event.get("markets", [])))
+          PY
       - name: Запустить цикл прогнозов
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
