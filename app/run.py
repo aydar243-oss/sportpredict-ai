@@ -128,13 +128,20 @@ def main():
     history = read_json(HISTORY_FILE, [])
     history = update_existing(history)
 
+    # Refresh the public fixture list on every scheduled run, independently
+    # from the 24-hour prediction cycle.
+    try:
+        upcoming_events = get_upcoming_events()
+    except Exception as exc:
+        print(f"Не удалось обновить список матчей: {exc}")
+        upcoming_events = read_json(DATA / "upcoming_events.json", [])
+
     last_cycle = isoparse(state["last_cycle_at"]) if state.get("last_cycle_at") else None
     should_start = last_cycle is None or now >= last_cycle + WINDOW
 
     if should_start:
         cycle_id = now.strftime("%Y%m%dT%H%M%SZ")
-        events = get_upcoming_events()
-        chosen = choose_candidate(events, now)
+        chosen = choose_candidate(upcoming_events, now)
         state["last_cycle_at"] = iso(now)
         state["current_prediction_id"] = None
         if chosen:
@@ -164,12 +171,14 @@ def main():
 
     write_json(STATE_FILE, state)
     write_json(HISTORY_FILE, history)
+    write_json(DATA / "upcoming_events.json", upcoming_events)
     current = next((p for p in history if p["id"] == state.get("current_prediction_id")), None)
     public = {
         "generated_at": iso(now),
         "cycle": state,
         "current_prediction": current,
         "history": history[:100],
+        "upcoming_events": upcoming_events[:50],
         "statistics": stats(history),
         "notice": "Только виртуальные прогнозы. Результаты и коэффициенты зависят от подключённого источника данных.",
     }
