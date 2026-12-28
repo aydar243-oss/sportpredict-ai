@@ -4,6 +4,7 @@ import json
 import math
 from collections import defaultdict
 from datetime import datetime
+import time
 from pathlib import Path
 
 from providers.api_football import get_league_season_fixtures
@@ -49,9 +50,13 @@ def fetch_history() -> list[dict]:
             if key in fetched:
                 continue
             try:
+                time.sleep(12)
                 fixtures = get_league_season_fixtures(league_id, season)
             except RuntimeError as exc:
                 print(f"{league_name} {season}: пропуск — {exc}")
+                if "rateLimit" in str(exc) or "429" in str(exc):
+                    print("Остановлено по лимиту запросов. Повторить позже.")
+                    break
                 continue
             for event in fixtures:
                 event["league_name"] = league_name
