@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="SportPredict AI — один проверяемый спортивный прогноз за 24 часа.">
+<title>SportPredict AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--muted:#91a1b8;--line:#26364d;--accent:#69e0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1b3450 0,transparent 35%),var(--bg);color:#f4f7fb;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(760px,100%);margin:auto;padding:28px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.3px}.live{font-size:12px;color:var(--accent);border:1px solid #285b4a;padding:5px 10px;border-radius:20px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:42px 0 10px}p{color:var(--muted);margin:0}
+.panel{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#17263b,#111b2b);box-shadow:0 20px 60px #0003}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);font-weight:700}
+.status{font-size:clamp(25px,6vw,34px);font-weight:800;margin:12px 0 6px}.desc{font-size:14px}
+button{margin-top:20px;border:0;border-radius:12px;background:var(--accent);color:#062116;font-weight:800;font-size:15px;padding:13px 18px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:#0d1726}.metric b{display:block;font-size:22px}.metric span{font-size:12px;color:var(--muted)}
+.section{margin-top:30px}.section h2{font-size:18px;margin:0 0 12px}.empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px}
+.footer{margin-top:30px;color:#718198;font-size:12px}.error{color:#ffb4a8}
+@media(max-width:480px){main{padding-top:18px}.panel{padding:19px}.grid{gap:7px}.metric{padding:11px 8px}.metric b{font-size:19px}}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">◈ SportPredict AI</div><div class="live" id="connection">ПОДКЛЮЧЕНИЕ</div></div>
+<h1>Один прогноз.<br>Честная статистика.</h1><p>Не больше одного выбора за 24 часа. Если надёжного варианта нет — пропускаем день.</p>
+<section class="panel"><div class="eyebrow">Текущий цикл · 24 часа</div><div class="status" id="headline">Загружаем данные…</div><p class="desc" id="detail">Проверяем опубликованный результат.</p><button id="refresh">Обновить данные</button></section>
+<section class="section"><h2>Статистика виртуальных прогнозов</h2><div class="grid">
+<div class="metric"><b id="total">—</b><span>Всего</span></div><div class="metric"><b id="wins">—</b><span>Выигрыши</span></div><div class="metric"><b id="losses">—</b><span>Проигрыши</span></div>
+<div class="metric"><b id="hit">—</b><span>Проходимость</span></div><div class="metric"><b id="roi">—</b><span>ROI</span></div><div class="metric"><b id="pending">—</b><span>Ожидают</span></div>
+</div></section>
+<section class="section"><h2>Последний прогноз</h2><div class="empty" id="last">История пока пуста. Прогнозы не создаются без подтверждённых данных.</div></section>
+<div class="footer">Только виртуальная статистика. Это не финансовая рекомендация и не гарантия результата. Источник данных может быть временно недоступен.</div>
+</main>
+<script>
+const DATA='https://raw.githubusercontent.com/aydar243-oss/sportpredict-ai/main/data/public.json';
+const el=id=>document.getElementById(id);
+function fmt(v,suffix=''){return v===null||v===undefined?'—':v+suffix}
+async function load(){const b=el('refresh');b.disabled=true;el('connection').textContent='ОБНОВЛЕНИЕ';
+try{const r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();const p=d.current_prediction;el('connection').textContent='ДАННЫЕ ПОЛУЧЕНЫ';el('headline').textContent=p?'Прогноз опубликован':'Сегодня без ставки';el('detail').textContent=p?[p.match,p.market,'Коэффициент '+p.odds,'Старт '+new Date(p.kickoff).toLocaleString('ru-RU')].join(' · '):'Сейчас нет прогноза, прошедшего проверку. Не будем подменять отсутствие данных случайным выбором.';
+const s=d.statistics||{};el('total').textContent=fmt(s.total);el('wins').textContent=fmt(s.wins);el('losses').textContent=fmt(s.losses);el('hit').textContent=fmt(s.hit_rate,'%');el('roi').textContent=fmt(s.roi,'%');el('pending').textContent=fmt(s.pending);
+const h=(d.history||[])[0];el('last').textContent=h?[h.match,h.market,'Коэффициент '+h.odds,'Статус: '+h.result].join(' · '):'История пока пуста. Прогнозы не создаются без подтверждённых данных.';
+}catch(e){el('connection').textContent='НЕТ СВЯЗИ';el('headline').textContent='Данные временно недоступны';el('detail').textContent='Не удалось загрузить публичную статистику. Попробуйте позже.';el('detail').className='desc error'}finally{b.disabled=false}}
+el('refresh').addEventListener('click',load);load();
+</script></body></html>
