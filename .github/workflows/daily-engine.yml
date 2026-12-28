@@ -29,7 +29,6 @@ jobs:
       - name: Проверить синтаксис
         run: python -m compileall -q app providers
       - name: Диагностика API-Football
-        if: ${{ env.API_FOOTBALL_KEY != '' }}
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
