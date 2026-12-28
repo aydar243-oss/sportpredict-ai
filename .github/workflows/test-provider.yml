@@ -1,0 +1,35 @@
+name: Проверка спортивных данных
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачать проект
+        uses: actions/checkout@v4
+
+      - name: Установить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Установить зависимости
+        run: |
+          pip install -r requirements.txt
+
+      - name: Проверить ESPN
+        run: |
+          python -c "
+          from providers.provider import get_upcoming_events
+          import json
+
+          events = get_upcoming_events()
+
+          print('Найдено матчей:', len(events))
+
+          for event in events[:20]:
+              print(json.dumps(event, ensure_ascii=False))
+          "
