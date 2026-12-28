@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sportpredict-daily-engine
+  cancel-in-progress: false
+
 jobs:
   run-engine:
     runs-on: ubuntu-latest
@@ -71,6 +75,7 @@ jobs:
             echo "Изменений в данных нет"
           else
             git commit -m "Update SportPredict AI daily data"
+            git pull --rebase origin main
             git push
           fi
 
