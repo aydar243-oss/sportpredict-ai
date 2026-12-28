@@ -58,6 +58,9 @@ def _event(item: dict) -> dict | None:
         "id": str(fixture["id"]),
         "sport": "football",
         "competition": item.get("league", {}).get("name", ""),
+        "league_id": item.get("league", {}).get("id"),
+        "home_team_id": home.get("id"),
+        "away_team_id": away.get("id"),
         "home": home["name"],
         "away": away["name"],
         "start_time": fixture["date"],
@@ -137,3 +140,17 @@ def get_event_updates(event_ids: list[str]) -> list[dict]:
             if event and event["id"] in wanted:
                 events.append(event)
     return events
+
+
+def get_league_season_fixtures(league_id: int, season: int) -> list[dict]:
+    """Download completed fixtures for one league-season (one API request)."""
+    payload = _request("fixtures", {"league": league_id, "season": season})
+    output = []
+    for raw in payload.get("response", []):
+        event = _event(raw)
+        if not event or event.get("status") != "finished":
+            continue
+        if event.get("home_score") is None or event.get("away_score") is None:
+            continue
+        output.append(event)
+    return output
