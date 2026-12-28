@@ -43,3 +43,4 @@ jobs:
             git commit -m "Update SportPredict AI daily data"
             git push
           fi
+
