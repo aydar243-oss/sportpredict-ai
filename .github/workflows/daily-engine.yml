@@ -51,6 +51,11 @@ jobs:
               print(event["competition"], "|", event["home"], "-", event["away"],
                     "| рынков:", len(event.get("markets", [])))
           PY
+      - name: Собрать исторические матчи и проверить базовую модель
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python -m scripts.build_historical_model
       - name: Запустить цикл прогнозов
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
@@ -59,7 +64,7 @@ jobs:
         run: |
           git config user.name "SportPredict AI"
           git config user.email "bot@users.noreply.github.com"
-          git add data/state.json data/history.json data/public.json
+          git add data/state.json data/history.json data/public.json data/historical_fixtures.json data/football_model.json data/model_report.json
           if git diff --cached --quiet; then
             echo "Изменений в данных нет"
           else
