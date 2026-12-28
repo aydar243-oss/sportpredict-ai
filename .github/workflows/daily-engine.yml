@@ -3,7 +3,7 @@ name: SportPredict AI — ежедневный цикл
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 */3 * * *"
   push:
     paths:
       - "app/**"
@@ -29,6 +29,7 @@ jobs:
       - name: Проверить синтаксис
         run: python -m compileall -q app providers
       - name: Диагностика API-Football
+        if: github.event_name == 'workflow_dispatch'
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
