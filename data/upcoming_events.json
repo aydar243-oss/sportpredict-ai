@@ -232,5 +232,70 @@
     "away_score": "0",
     "final_outcome": null,
     "markets": []
+  },
+  {
+    "id": "401893028",
+    "sport": "hockey",
+    "competition": "NHL",
+    "home": "Seattle Kraken",
+    "away": "Philadelphia Flyers",
+    "start_time": "2026-12-30T02:40Z",
+    "status": "scheduled",
+    "home_score": "0",
+    "away_score": "0",
+    "final_outcome": null,
+    "markets": []
+  },
+  {
+    "id": "401893029",
+    "sport": "hockey",
+    "competition": "NHL",
+    "home": "Anaheim Ducks",
+    "away": "Toronto Maple Leafs",
+    "start_time": "2026-12-30T03:00Z",
+    "status": "scheduled",
+    "home_score": "0",
+    "away_score": "0",
+    "final_outcome": null,
+    "markets": []
+  },
+  {
+    "id": "401910217",
+    "sport": "basketball",
+    "competition": "NBA",
+    "home": "Portland Trail Blazers",
+    "away": "Brooklyn Nets",
+    "start_time": "2026-12-30T03:00Z",
+    "status": "scheduled",
+    "home_score": "0",
+    "away_score": "0",
+    "final_outcome": null,
+    "markets": []
+  },
+  {
+    "id": "401910218",
+    "sport": "basketball",
+    "competition": "NBA",
+    "home": "Sacramento Kings",
+    "away": "Philadelphia 76ers",
+    "start_time": "2026-12-30T03:00Z",
+    "status": "scheduled",
+    "home_score": "0",
+    "away_score": "0",
+    "final_outcome": null,
+    "markets": []
+  },
+  {
+    "id": "401910219",
+    "sport": "basketball",
+    "competition": "NBA",
+    "home": "Los Angeles Lakers",
+    "away": "Houston Rockets",
+    "start_time": "2026-12-30T03:30Z",
+    "status": "scheduled",
+    "home_score": "0",
+    "away_score": "0",
+    "final_outcome": null,
+    "markets": []
   }
 ]
