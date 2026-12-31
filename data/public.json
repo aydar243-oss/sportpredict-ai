@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:17:44.925543+00:00",
+  "generated_at": "2026-12-31T04:08:26.363630+00:00",
   "cycle": {
     "last_cycle_at": "2026-12-30T21:55:10.061964+00:00",
     "current_prediction_id": null,
@@ -75,6 +75,19 @@
       "markets": []
     },
     {
+      "id": "401893039",
+      "sport": "hockey",
+      "competition": "NHL",
+      "home": "Vegas Golden Knights",
+      "away": "St. Louis Blues",
+      "start_time": "2026-12-31T20:00Z",
+      "status": "scheduled",
+      "home_score": "0",
+      "away_score": "0",
+      "final_outcome": null,
+      "markets": []
+    },
+    {
       "id": "401910227",
       "sport": "basketball",
       "competition": "NBA",
@@ -114,12 +127,12 @@
       "markets": []
     },
     {
-      "id": "401893039",
-      "sport": "hockey",
-      "competition": "NHL",
-      "home": "Vegas Golden Knights",
-      "away": "St. Louis Blues",
-      "start_time": "2026-12-31T20:00Z",
+      "id": "401910230",
+      "sport": "basketball",
+      "competition": "NBA",
+      "home": "Minnesota Timberwolves",
+      "away": "Denver Nuggets",
+      "start_time": "2026-12-31T21:00Z",
       "status": "scheduled",
       "home_score": "0",
       "away_score": "0",
@@ -127,12 +140,12 @@
       "markets": []
     },
     {
-      "id": "401910230",
-      "sport": "basketball",
-      "competition": "NBA",
-      "home": "Minnesota Timberwolves",
-      "away": "Denver Nuggets",
-      "start_time": "2026-12-31T21:00Z",
+      "id": "401891812",
+      "sport": "hockey",
+      "competition": "NHL",
+      "home": "Utah Mammoth",
+      "away": "Colorado Avalanche",
+      "start_time": "2026-12-31T23:00Z",
       "status": "scheduled",
       "home_score": "0",
       "away_score": "0",
@@ -153,12 +166,12 @@
       "markets": []
     },
     {
-      "id": "401891812",
+      "id": "401893040",
       "sport": "hockey",
       "competition": "NHL",
-      "home": "Utah Mammoth",
-      "away": "Colorado Avalanche",
-      "start_time": "2026-12-31T23:00Z",
+      "home": "Calgary Flames",
+      "away": "Winnipeg Jets",
+      "start_time": "2027-01-01T01:00Z",
       "status": "scheduled",
       "home_score": "0",
       "away_score": "0",
@@ -192,12 +205,25 @@
       "markets": []
     },
     {
-      "id": "401893040",
+      "id": "401893041",
       "sport": "hockey",
       "competition": "NHL",
-      "home": "Calgary Flames",
-      "away": "Winnipeg Jets",
-      "start_time": "2027-01-01T01:00Z",
+      "home": "Dallas Stars",
+      "away": "New York Rangers",
+      "start_time": "2027-01-01T02:00Z",
+      "status": "scheduled",
+      "home_score": "0",
+      "away_score": "0",
+      "final_outcome": null,
+      "markets": []
+    },
+    {
+      "id": "401910234",
+      "sport": "basketball",
+      "competition": "NBA",
+      "home": "Phoenix Suns",
+      "away": "New York Knicks",
+      "start_time": "2027-01-01T02:00Z",
       "status": "scheduled",
       "home_score": "0",
       "away_score": "0",
