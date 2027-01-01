@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T07:30:24.392491+00:00",
+  "generated_at": "2027-01-01T10:00:48.278315+00:00",
   "cycle": {
     "last_cycle_at": "2027-01-01T01:26:18.981610+00:00",
     "current_prediction_id": null,
@@ -23,11 +23,11 @@
       "markets": []
     },
     {
-      "id": "401879182",
-      "sport": "football",
-      "competition": "ENG.1",
-      "home": "Leeds United",
-      "away": "Everton",
+      "id": "401893043",
+      "sport": "hockey",
+      "competition": "NHL",
+      "home": "Chicago Blackhawks",
+      "away": "Boston Bruins",
       "start_time": "2027-01-01T20:00Z",
       "status": "scheduled",
       "home_score": "0",
@@ -36,11 +36,11 @@
       "markets": []
     },
     {
-      "id": "401893043",
-      "sport": "hockey",
-      "competition": "NHL",
-      "home": "Chicago Blackhawks",
-      "away": "Boston Bruins",
+      "id": "401879182",
+      "sport": "football",
+      "competition": "ENG.1",
+      "home": "Leeds United",
+      "away": "Everton",
       "start_time": "2027-01-01T20:00Z",
       "status": "scheduled",
       "home_score": "0",
