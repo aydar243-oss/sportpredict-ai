@@ -128,5 +128,31 @@
     "away_score": "0",
     "final_outcome": null,
     "markets": []
+  },
+  {
+    "id": "401910239",
+    "sport": "basketball",
+    "competition": "NBA",
+    "home": "Houston Rockets",
+    "away": "Dallas Mavericks",
+    "start_time": "2027-01-02T01:30Z",
+    "status": "scheduled",
+    "home_score": "0",
+    "away_score": "0",
+    "final_outcome": null,
+    "markets": []
+  },
+  {
+    "id": "401910240",
+    "sport": "basketball",
+    "competition": "NBA",
+    "home": "Utah Jazz",
+    "away": "Boston Celtics",
+    "start_time": "2027-01-02T02:30Z",
+    "status": "scheduled",
+    "home_score": "0",
+    "away_score": "0",
+    "final_outcome": null,
+    "markets": []
   }
 ]
