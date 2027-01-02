@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:52:51.473886+00:00",
+  "generated_at": "2027-01-02T13:03:22.718839+00:00",
   "cycle": {
     "last_cycle_at": "2027-01-02T04:00:00.375395+00:00",
     "current_prediction_id": null,
@@ -9,45 +9,6 @@
   "current_prediction": null,
   "history": [],
   "upcoming_events": [
-    {
-      "id": "401875057",
-      "sport": "football",
-      "competition": "ITA.1",
-      "home": "Cagliari",
-      "away": "Genoa",
-      "start_time": "2027-01-02T11:30Z",
-      "status": "scheduled",
-      "home_score": "0",
-      "away_score": "0",
-      "final_outcome": null,
-      "markets": []
-    },
-    {
-      "id": "401878728",
-      "sport": "football",
-      "competition": "ENG.1",
-      "home": "Brighton & Hove Albion",
-      "away": "Manchester United",
-      "start_time": "2027-01-02T12:30Z",
-      "status": "scheduled",
-      "home_score": "0",
-      "away_score": "0",
-      "final_outcome": null,
-      "markets": []
-    },
-    {
-      "id": "401882750",
-      "sport": "football",
-      "competition": "ESP.1",
-      "home": "Rayo Vallecano",
-      "away": "Atlético Madrid",
-      "start_time": "2027-01-02T13:00Z",
-      "status": "scheduled",
-      "home_score": "0",
-      "away_score": "0",
-      "final_outcome": null,
-      "markets": []
-    },
     {
       "id": "401875014",
       "sport": "football",
@@ -588,6 +549,32 @@
       "home": "Portland Trail Blazers",
       "away": "Boston Celtics",
       "start_time": "2027-01-03T03:00Z",
+      "status": "scheduled",
+      "home_score": "0",
+      "away_score": "0",
+      "final_outcome": null,
+      "markets": []
+    },
+    {
+      "id": "401874793",
+      "sport": "football",
+      "competition": "ITA.1",
+      "home": "Internazionale",
+      "away": "Sassuolo",
+      "start_time": "2027-01-03T11:30Z",
+      "status": "scheduled",
+      "home_score": "0",
+      "away_score": "0",
+      "final_outcome": null,
+      "markets": []
+    },
+    {
+      "id": "401882747",
+      "sport": "football",
+      "competition": "ESP.1",
+      "home": "Villarreal",
+      "away": "Sevilla",
+      "start_time": "2027-01-03T13:00Z",
       "status": "scheduled",
       "home_score": "0",
       "away_score": "0",
